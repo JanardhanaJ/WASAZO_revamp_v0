@@ -1,7 +1,21 @@
+import { Hero } from '@/components/home/Hero';
+import { TrustStrip } from '@/components/home/TrustStrip';
+import { ServicesGrid } from '@/components/home/ServicesGrid';
+import { WhyWasazo } from '@/components/home/WhyWasazo';
+import { IndustriesGrid } from '@/components/home/IndustriesGrid';
+import { ProcessSteps } from '@/components/home/ProcessSteps';
+
 export default function HomePage() {
   return (
-    <main className="flex min-h-screen items-center justify-center">
-      <h1 className="text-3xl font-bold text-navy-900">WASAZO rebuild scaffold is live.</h1>
+    <main>
+      <Hero />
+      <TrustStrip />
+      <div id="services">
+        <ServicesGrid />
+      </div>
+      <WhyWasazo />
+      <IndustriesGrid />
+      <ProcessSteps />
     </main>
   );
 }
