@@ -5,13 +5,14 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { InquiryTriggerButton } from '@/components/inquiry/InquiryTriggerButton';
 import { Button } from '@/components/ui/Button';
 import { CALL_HREF } from '@/lib/constants';
+import { buildMetadata } from '@/lib/seo/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Corporate Services',
   description:
     'WASAZO partners with apartment complexes, hotels, hospitals, schools, and corporate facilities for scheduled septic, sewage, and sump maintenance, AMC programs, and documented service.',
-  alternates: { canonical: '/corporate/' },
-};
+  path: '/corporate/',
+});
 
 const offerings = [
   { title: 'Vendor Onboarding', description: 'Structured onboarding for facility and procurement teams.', icon: Handshake },

@@ -3,13 +3,14 @@ import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ProjectsGallery } from '@/components/projects/ProjectsGallery';
 import { projects } from '@/content/projects';
+import { buildMetadata } from '@/lib/seo/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Real Projects',
   description:
     'Browse WASAZO\'s septic, sewage, sump, and pool cleaning projects across Bengaluru, filterable by service type.',
-  alternates: { canonical: '/projects/' },
-};
+  path: '/projects/',
+});
 
 export default function ProjectsPage() {
   return (

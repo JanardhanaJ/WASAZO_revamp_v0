@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import { BookOpen } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
+import { buildMetadata } from '@/lib/seo/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Blog',
   description: 'Educational articles on septic, sewage, and water-tank maintenance from WASAZO — coming soon.',
-  alternates: { canonical: '/blog/' },
-};
+  path: '/blog/',
+});
 
 export default function BlogPage() {
   return (

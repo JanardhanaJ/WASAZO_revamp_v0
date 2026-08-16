@@ -10,3 +10,5 @@ export const WHATSAPP_HREF = `https://wa.me/91${whatsappDigits}?text=${encodeURI
 export const EMAIL_HREF = `mailto:${company.email}`;
 
 export const CALL_HREFS = company.phones.map((phone) => `tel:+91${phone.replace(/\D/g, '')}`);
+
+export const SITE_URL = `https://${company.website}`;

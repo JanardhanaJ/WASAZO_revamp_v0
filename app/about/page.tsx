@@ -4,13 +4,14 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Icon } from '@/components/ui/Icon';
 import { ProcessSteps } from '@/components/home/ProcessSteps';
 import { company } from '@/content/company';
+import { buildMetadata } from '@/lib/seo/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'About Us',
   description:
     'WASAZO Cleaning Services LLP is a Bengaluru-based septic, sewage, and infrastructure cleaning company, founded in 2025.',
-  alternates: { canonical: '/about/' },
-};
+  path: '/about/',
+});
 
 export default function AboutPage() {
   return (

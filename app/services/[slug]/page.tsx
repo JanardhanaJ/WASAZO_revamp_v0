@@ -3,6 +3,10 @@ import type { Metadata } from 'next';
 import { services } from '@/content/services';
 import { ServiceSlug } from '@/content/types';
 import { ServicePageTemplate } from '@/components/services/ServicePageTemplate';
+import { ServiceJsonLd } from '@/components/seo/ServiceJsonLd';
+import { FaqJsonLd } from '@/components/seo/FaqJsonLd';
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
+import { buildMetadata } from '@/lib/seo/metadata';
 
 export function generateStaticParams() {
   return Object.keys(services).map((slug) => ({ slug }));
@@ -16,16 +20,29 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const service = getService(params.slug);
   if (!service) return {};
 
-  return {
+  return buildMetadata({
     title: service.seo.title,
     description: service.seo.description,
-    alternates: { canonical: `/services/${service.slug}/` },
-  };
+    path: `/services/${service.slug}/`,
+    ogImage: service.heroImage,
+  });
 }
 
 export default function ServicePage({ params }: { params: { slug: string } }) {
   const service = getService(params.slug);
   if (!service) notFound();
 
-  return <ServicePageTemplate service={service} />;
+  return (
+    <>
+      <ServiceJsonLd service={service} />
+      <FaqJsonLd items={service.faq} />
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Home', path: '/' },
+          { name: service.name, path: `/services/${service.slug}/` },
+        ]}
+      />
+      <ServicePageTemplate service={service} />
+    </>
+  );
 }

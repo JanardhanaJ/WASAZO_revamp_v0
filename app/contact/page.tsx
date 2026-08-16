@@ -4,14 +4,15 @@ import { Mail, MapPin, Phone } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { company } from '@/content/company';
+import { buildMetadata } from '@/lib/seo/metadata';
 import { ContactForm } from './ContactForm';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Contact Us / Get a Quote',
   description:
     'Get a free site assessment and transparent quote for septic, sewage, sump, or pool cleaning in Bengaluru. Call, WhatsApp, or request a quote online.',
-  alternates: { canonical: '/contact/' },
-};
+  path: '/contact/',
+});
 
 export default function ContactPage() {
   return (

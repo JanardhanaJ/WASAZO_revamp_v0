@@ -4,13 +4,14 @@ import { ArrowRight, MapPin } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { locationClusterList } from '@/content/locationClusters';
+import { buildMetadata } from '@/lib/seo/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Service Areas in Bengaluru',
   description:
     'WASAZO provides septic, sewage, sump, and pool cleaning services across North, East, South, and Central/West Bengaluru.',
-  alternates: { canonical: '/service-areas/' },
-};
+  path: '/service-areas/',
+});
 
 export default function ServiceAreasPage() {
   return (
