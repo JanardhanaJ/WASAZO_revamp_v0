@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Menu, MessageCircle, Phone, X } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
+import { InquiryTriggerButton } from '@/components/inquiry/InquiryTriggerButton';
 import { CALL_HREF, WHATSAPP_HREF } from '@/lib/constants';
 
 const navLinks = [
@@ -48,9 +49,7 @@ export function Header() {
           <Button variant="ghost" href={WHATSAPP_HREF} className="!px-3">
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
           </Button>
-          <Button variant="cta" href="/contact/">
-            Get a Quote
-          </Button>
+          <InquiryTriggerButton variant="cta">Get a Quote</InquiryTriggerButton>
         </div>
 
         <button
@@ -81,9 +80,9 @@ export function Header() {
               <Button variant="outline" href={CALL_HREF} className="flex-1">
                 <Phone className="h-4 w-4" aria-hidden="true" /> Call
               </Button>
-              <Button variant="cta" href="/contact/" className="flex-1">
+              <InquiryTriggerButton variant="cta" className="flex-1" onClick={() => setMobileOpen(false)}>
                 Get a Quote
-              </Button>
+              </InquiryTriggerButton>
             </div>
           </Container>
         </div>

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { MessageCircle, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
+import { InquiryTriggerButton } from '@/components/inquiry/InquiryTriggerButton';
 import { Service } from '@/content/types';
 import { CALL_HREF, WHATSAPP_HREF } from '@/lib/constants';
 
@@ -22,9 +23,9 @@ export function ServiceHero({ service }: { service: Service }) {
         <h1 className="max-w-2xl text-3xl font-bold text-white sm:text-4xl lg:text-5xl">{service.name}</h1>
         <p className="mt-4 max-w-2xl text-lg text-navy-100">{service.shortSummary}</p>
         <div className="mt-8 flex flex-wrap gap-4">
-          <Button variant="cta" href={`/contact/?service=${service.slug}`}>
+          <InquiryTriggerButton variant="cta" service={service.slug}>
             Get a Quote
-          </Button>
+          </InquiryTriggerButton>
           <Button variant="outline" href={CALL_HREF} className="border-white text-white hover:bg-white hover:text-navy-900">
             <Phone className="h-4 w-4" aria-hidden="true" /> Call Now
           </Button>

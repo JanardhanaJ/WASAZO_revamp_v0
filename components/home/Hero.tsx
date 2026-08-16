@@ -1,6 +1,7 @@
 import { Phone, MessageCircle, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
+import { InquiryTriggerButton } from '@/components/inquiry/InquiryTriggerButton';
 import { CALL_HREF, WHATSAPP_HREF } from '@/lib/constants';
 
 export function Hero() {
@@ -28,9 +29,9 @@ export function Hero() {
             24/7 emergency response.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <Button variant="cta" href="/contact/">
+            <InquiryTriggerButton variant="cta">
               Get a Quote <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
+            </InquiryTriggerButton>
             <Button variant="outline" href={CALL_HREF} className="border-white text-white hover:bg-white hover:text-navy-900">
               <Phone className="h-4 w-4" aria-hidden="true" /> Call Now
             </Button>
