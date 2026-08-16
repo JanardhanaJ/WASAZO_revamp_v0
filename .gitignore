@@ -30,3 +30,6 @@ npm-debug.log*
 # Backend (Java/Maven)
 backend/target
 backend/.mvn
+
+# Export archives
+*.zip
