@@ -1,0 +1,20 @@
+package com.wasazo.inquiry.domain;
+
+/**
+ * Mirrors the 12 service slugs in the frontend's content/services.ts.
+ * Keep these two lists in sync when a service is added or renamed.
+ */
+public enum ServiceType {
+    SEPTIC_TANK_CLEANING_BANGALORE,
+    SEPTIC_TANK_INSTALLATION_BANGALORE,
+    SEPTIC_TANK_PUMPING_BANGALORE,
+    SEWAGE_CLEANING_BANGALORE,
+    DRAINAGE_CLEANING_BANGALORE,
+    CHAMBER_CLEANING_BANGALORE,
+    STP_TANK_CLEANING_BANGALORE,
+    WATER_SUMP_CLEANING_BANGALORE,
+    OVERHEAD_TANK_CLEANING_BANGALORE,
+    SWIMMING_POOL_CLEANING_BANGALORE,
+    SEWAGE_TANKER_SERVICES_BANGALORE,
+    AMC_MAINTENANCE_SERVICES_BANGALORE
+}
